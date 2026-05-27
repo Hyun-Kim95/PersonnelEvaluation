@@ -1,0 +1,17 @@
+{
+    "message":  "Kit start-setting OK. submodule: OK (vendor/cursor-workspace-kit); .cursor-kit.json: created; kit-start-on-prompt.ps1: created; hooks.json: created; harness hooks: copied 3 harness hook file(s); harness hooks.json: merged (guard-shell.ps1); merged (quality-gate.ps1); sync: OK (channel A); encoding-assets: OK Next: use /start \u003ctask\u003e daily.",
+    "steps":  [
+                  "submodule: OK (vendor/cursor-workspace-kit)",
+                  ".cursor-kit.json: created",
+                  "kit-start-on-prompt.ps1: created",
+                  "hooks.json: created",
+                  "harness hooks: copied 3 harness hook file(s)",
+                  "harness hooks.json: merged (guard-shell.ps1); merged (quality-gate.ps1)",
+                  "sync: OK (channel A)",
+                  "encoding-assets: OK"
+              ],
+    "kitPath":  "vendor/cursor-workspace-kit",
+    "at":  "2026-05-26T17:59:12.1146804+09:00",
+    "ok":  true,
+    "channel":  "A"
+}

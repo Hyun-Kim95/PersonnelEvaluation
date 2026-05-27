@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>로그인 — 목업</title>
+  <link rel="stylesheet" href="assets/layout.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="card login-card">
+      <p class="mock-label">SCR-A01 · 기본</p>
+      <h1 style="margin:0 0 0.25rem;font-size:1.35rem">인사평정 시스템</h1>
+      <p style="color:var(--color-muted);font-size:0.875rem;margin:0 0 1.25rem">데모 계정으로 로그인</p>
+      <div class="form-row">
+        <label for="email">이메일</label>
+        <input id="email" type="email" value="admin@demo.local" autocomplete="username" />
+      </div>
+      <div class="form-row">
+        <label for="pw">비밀번호</label>
+        <input id="pw" type="password" value="••••••••" autocomplete="current-password" />
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;margin-top:0.5rem" onclick="location.href='dashboard-admin.html'">로그인</button>
+      <p style="margin-top:1rem;font-size:0.8rem"><a href="index.html">← 목업 허브</a></p>
+    </div>
+    <button type="button" class="btn btn-ghost" data-theme-toggle style="position:fixed;top:1rem;right:1rem">다크모드</button>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

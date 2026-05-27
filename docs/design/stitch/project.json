@@ -1,0 +1,48 @@
+{
+  "title": "PersonnelEvaluation-토이-인사평정",
+  "projectId": "3609283671405022689",
+  "stitchConsoleHint": "https://stitch.withgoogle.com/ (로그인 후 프로젝트 목록에서 확인)",
+  "generatedAt": "2026-05-26T10:40:41.087Z",
+  "screens": [
+    {
+      "screenId": "7e45c10037d7442993d873c34b023f63",
+      "label": "SCR-A01-login",
+      "htmlFile": "html/SCR-A01-login.html",
+      "imageFile": "html/SCR-A01-login.png",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2RkZjlhYzRjMTNiMjQ3YTNhNjVjZGNjOTg0NTYwMTIyEgsSBxDDmojUnh8YAZIBIwoKcHJvamVjdF9pZBIVQhMzNjA5MjgzNjcxNDA1MDIyNjg5&filename=&opi=96797242",
+      "imageUrl": "https://lh3.googleusercontent.com/aida/ADBb0uiE6p9f5FxucmooASJg0g-U9ENBWjtAYf8cJzCVjqSJlZNjrMy3FCAUng1A-4CpVk__KUQPF5CgUgHvCnbPQgikqoK6qIc0J-zdg3cfAad1prNqkBtkbtrm8Wq0-VbZIr79HPAVOgyhukC43QeyEebH55UMAUwfvSi3t2JoFNVTLrSWtIP11eUHLug4WzGOd-CPzwwBnRPwqhdb7MV-NZkBSVMlPa7FPCDpquOntlqYf33PfFxqmhRDzbI"
+    },
+    {
+      "screenId": "ee8a2e19fd854583884f1e74b13c930b",
+      "label": "SCR-A02-dashboard-admin",
+      "htmlFile": "html/SCR-A02-dashboard-admin.html",
+      "imageFile": "html/SCR-A02-dashboard-admin.png",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzE2Zjk1M2EwMTk0NjRjZDA4NTliMWUwMGQ3NTUxYWVhEgsSBxDDmojUnh8YAZIBIwoKcHJvamVjdF9pZBIVQhMzNjA5MjgzNjcxNDA1MDIyNjg5&filename=&opi=96797242",
+      "imageUrl": "https://lh3.googleusercontent.com/aida/ADBb0ujnRODQiR6SLjNU49S1mqS3kNBGIjPp3ShyeIHczBjryVYwHApLBK5pCQM0ZW5_QmzcPkwthID_ozPThVLXTxpVhT3IgdxRTiSSz3s1FU2TPuBrTrbX4UosWrgIWX_ofcGUqL8eErW81fcq0Vzr2DrKxwYr9_lFjtTNMYNivG0Y_iCm7jkjSpcxm7GImaWRWK-VIo30WrvbP291xao9FZYP3j6Jz4tzst1DqsnJp56ND85FkYDXAOLNCw"
+    },
+    {
+      "screenId": "9b6d951c69f148c2af3969e2a5a88e71",
+      "label": "SCR-D01-evaluate-list",
+      "htmlFile": "html/SCR-D01-evaluate-list.html",
+      "imageFile": "html/SCR-D01-evaluate-list.png",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2Q5OWU2N2UzMTIxMjQ3YzNiYTg0ZTI2ZjVhNmU0NTJkEgsSBxDDmojUnh8YAZIBIwoKcHJvamVjdF9pZBIVQhMzNjA5MjgzNjcxNDA1MDIyNjg5&filename=&opi=96797242",
+      "imageUrl": "https://lh3.googleusercontent.com/aida/ADBb0ui0uQDQaLx9FSVbubPTdwY0P_bShlxV5DL-wPdxowqJH2rK5vnciDoTw9rMQqKD7wDcph_Jcg4y5czPuIMfaMMxczouEZe8fLJ3BlexB9sxKU17lebtNn5H8yeDazfn8UzMT_U6BsY9rp-4hh98_CQsJ66lKCqezRORDpQaYBtd_elO8Q6BgafcfFv9C0X6nBG9joqbzHB0STWMcmuGe2n6rwiS_rrCXoJY-nfDnVRBY_ysyrCul7r-YY8"
+    },
+    {
+      "screenId": "74798506b50e46bd9c06ffc83d208ae9",
+      "label": "SCR-D02-evaluate-form",
+      "htmlFile": "html/SCR-D02-evaluate-form.html",
+      "imageFile": "html/SCR-D02-evaluate-form.png",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2E5N2MzYTkzMzZjODQ0NGJhMDI5NGQ0YjcyMmZkNjE2EgsSBxDDmojUnh8YAZIBIwoKcHJvamVjdF9pZBIVQhMzNjA5MjgzNjcxNDA1MDIyNjg5&filename=&opi=96797242",
+      "imageUrl": "https://lh3.googleusercontent.com/aida/ADBb0uhcDkuCXtAUQsCG-9722prS1-xPfCxYoImE7zZIZXmvpE5yjW8PfNFTKoufJbApdNtsMyQkmO7MgbWvCGL-SAqMOYnDEoCpefSdf1lmM7Xa1Q5txuHH-k7ywLpgEZ0Oe_Wr6Vg1Pg3vRlG2kUQYou6JhlfZFDVE1wUA_U5bB6tX8aQGHtHqRZ3i3mE57LXh4mKrfMHJKbznNb95sUUcNlQ2d7gW9xh13TEGG-lFeyYfogn6B-Tr_jDyeQc"
+    },
+    {
+      "screenId": "263fcb4364334c5db07ded327e0fb0c0",
+      "label": "SCR-E01-results",
+      "htmlFile": "html/SCR-E01-results.html",
+      "imageFile": "html/SCR-E01-results.png",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzI5MmYzZGRkZmU5MjRkODliNzdmMTE3NzdkYjU5MTU1EgsSBxDDmojUnh8YAZIBIwoKcHJvamVjdF9pZBIVQhMzNjA5MjgzNjcxNDA1MDIyNjg5&filename=&opi=96797242",
+      "imageUrl": "https://lh3.googleusercontent.com/aida/ADBb0uiTpAB0FAAtQt6jZWHHFxTFS28XIAXGFXDWx2A-TPKgUwBUSnk6PL3GAjSV3y0KPRPR5A9-l3AdOENa98HDMa1ZgNqaaW58yET1SL5ZZn8wKB3o26LCC_37ujmmdk58qOGey-jmqBeLaeFt0tkClg4E5TxwxqGnW2sxBYT_3TZ_pUsoSGob75i_akDCS9SnLtDXG4BZyqWwJPxpshc_bmBnK60SfvTRZLkqA0oP2zRdbXzakMO82ywrmA"
+    }
+  ]
+}

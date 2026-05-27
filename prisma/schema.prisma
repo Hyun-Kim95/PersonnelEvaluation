@@ -1,0 +1,259 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SYSTEM_ADMIN
+  ORG_MANAGER
+  EVALUATOR_FIRST
+  EVALUATOR_SECOND
+  EVALUATOR_PEER
+}
+
+enum EvaluationType {
+  first
+  second
+  peer
+}
+
+enum UnitStatus {
+  draft
+  confirmed
+}
+
+enum SubmissionStatus {
+  draft
+  submitted
+}
+
+enum AggregateStatus {
+  COMPLETE
+  INCOMPLETE
+  PEER_INCOMPLETE
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String     @map("password_hash")
+  employeeNo   String     @unique @map("employee_no")
+  name         String
+  orgUnitId    String     @map("org_unit_id")
+  isActive     Boolean    @default(true) @map("is_active")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  orgUnit      OrgUnit    @relation(fields: [orgUnitId], references: [id])
+  roles        UserRole[]
+  reviewees    Reviewee[] @relation("RevieweeUser")
+  submissions  ScoreSubmission[] @relation("EvaluatorSubmissions")
+  mappings     EvaluatorMapping[] @relation("EvaluatorMappings")
+
+  @@map("users")
+}
+
+model UserRole {
+  id     String @id @default(uuid())
+  userId String @map("user_id")
+  role   Role
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, role])
+  @@map("user_roles")
+}
+
+model OrgUnit {
+  id        String    @id @default(uuid())
+  parentId  String?   @map("parent_id")
+  name      String
+  sortOrder Int       @default(0) @map("sort_order")
+  parent    OrgUnit?  @relation("OrgTree", fields: [parentId], references: [id])
+  children  OrgUnit[] @relation("OrgTree")
+  users     User[]
+  snapshotNodes OrgSnapshotNode[]
+
+  @@map("org_units")
+}
+
+model EvaluationYear {
+  year           Int      @id
+  wFirst         Decimal  @map("w_first") @db.Decimal(4, 3)
+  wSecond        Decimal  @map("w_second") @db.Decimal(4, 3)
+  wPeer          Decimal  @map("w_peer") @db.Decimal(4, 3)
+  minAverage     Decimal  @map("min_average") @db.Decimal(3, 2)
+  requiredTypes  Json     @map("required_types")
+  gradeBands     Json     @map("grade_bands")
+  period         EvaluationPeriod?
+  units          EvaluationUnit[]
+
+  @@map("evaluation_years")
+}
+
+model EvaluationPeriod {
+  id        String    @id @default(uuid())
+  year      Int       @unique
+  startAt   DateTime  @map("start_at")
+  endAt     DateTime  @map("end_at")
+  closedAt  DateTime? @map("closed_at")
+  isClosed  Boolean   @default(false) @map("is_closed")
+  yearRef   EvaluationYear @relation(fields: [year], references: [year], onDelete: Cascade)
+
+  @@map("evaluation_periods")
+}
+
+model EvaluationUnit {
+  id                 String      @id @default(uuid())
+  year               Int
+  name               String
+  status             UnitStatus  @default(draft)
+  orgSnapshotId      String?     @unique @map("org_snapshot_id")
+  criteriaSnapshotId String?     @unique @map("criteria_snapshot_id")
+  confirmedAt        DateTime?   @map("confirmed_at")
+  createdAt          DateTime    @default(now()) @map("created_at")
+  yearRef            EvaluationYear @relation(fields: [year], references: [year])
+  orgSnapshot        OrgSnapshot? @relation(fields: [orgSnapshotId], references: [id])
+  criteriaSnapshot   CriteriaSnapshot? @relation(fields: [criteriaSnapshotId], references: [id])
+  reviewees          Reviewee[]
+  aggregates         AggregateResult[]
+
+  @@map("evaluation_units")
+}
+
+model OrgSnapshot {
+  id        String            @id @default(uuid())
+  createdAt DateTime          @default(now()) @map("created_at")
+  nodes     OrgSnapshotNode[]
+  unit      EvaluationUnit?
+
+  @@map("org_snapshots")
+}
+
+model OrgSnapshotNode {
+  id           String      @id @default(uuid())
+  snapshotId   String      @map("snapshot_id")
+  orgUnitId    String      @map("org_unit_id")
+  parentNodeId String?     @map("parent_node_id")
+  name         String
+  sortOrder    Int         @default(0) @map("sort_order")
+  snapshot     OrgSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+  orgUnit      OrgUnit     @relation(fields: [orgUnitId], references: [id])
+  parent       OrgSnapshotNode? @relation("NodeTree", fields: [parentNodeId], references: [id])
+  children     OrgSnapshotNode[] @relation("NodeTree")
+  reviewees    Reviewee[]
+
+  @@map("org_snapshot_nodes")
+}
+
+model CriteriaItem {
+  id             String         @id @default(uuid())
+  evaluationType EvaluationType @map("evaluation_type")
+  title          String
+  required       Boolean        @default(true)
+  active         Boolean        @default(true)
+  sortOrder      Int            @default(0) @map("sort_order")
+  snapshotItems  CriteriaSnapshotItem[]
+
+  @@map("criteria_items")
+}
+
+model CriteriaSnapshot {
+  id        String                 @id @default(uuid())
+  createdAt DateTime               @default(now()) @map("created_at")
+  items     CriteriaSnapshotItem[]
+  unit      EvaluationUnit?
+
+  @@map("criteria_snapshots")
+}
+
+model CriteriaSnapshotItem {
+  id             String         @id @default(uuid())
+  snapshotId     String         @map("snapshot_id")
+  criteriaItemId String         @map("criteria_item_id")
+  evaluationType EvaluationType @map("evaluation_type")
+  title          String
+  required       Boolean
+  sortOrder      Int            @map("sort_order")
+  snapshot       CriteriaSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+  criteriaItem   CriteriaItem   @relation(fields: [criteriaItemId], references: [id])
+  scoreLines     ScoreLine[]
+
+  @@map("criteria_snapshot_items")
+}
+
+model Reviewee {
+  id                 String   @id @default(uuid())
+  evaluationUnitId   String   @map("evaluation_unit_id")
+  userId             String   @map("user_id")
+  orgSnapshotNodeId  String?  @map("org_snapshot_node_id")
+  evaluationUnit     EvaluationUnit @relation(fields: [evaluationUnitId], references: [id], onDelete: Cascade)
+  user               User     @relation("RevieweeUser", fields: [userId], references: [id])
+  orgSnapshotNode    OrgSnapshotNode? @relation(fields: [orgSnapshotNodeId], references: [id])
+  mappings           EvaluatorMapping[]
+  submissions        ScoreSubmission[]
+  aggregate          AggregateResult?
+
+  @@unique([evaluationUnitId, userId])
+  @@map("reviewees")
+}
+
+model EvaluatorMapping {
+  id               String         @id @default(uuid())
+  revieweeId       String         @map("reviewee_id")
+  evaluatorUserId  String         @map("evaluator_user_id")
+  evaluationType   EvaluationType @map("evaluation_type")
+  reviewee         Reviewee       @relation(fields: [revieweeId], references: [id], onDelete: Cascade)
+  evaluator        User           @relation("EvaluatorMappings", fields: [evaluatorUserId], references: [id])
+
+  @@unique([revieweeId, evaluationType, evaluatorUserId])
+  @@map("evaluator_mappings")
+}
+
+model ScoreSubmission {
+  id               String           @id @default(uuid())
+  revieweeId       String           @map("reviewee_id")
+  evaluatorUserId  String           @map("evaluator_user_id")
+  evaluationType   EvaluationType   @map("evaluation_type")
+  status           SubmissionStatus @default(draft)
+  version          Int              @default(1)
+  submittedAt      DateTime?        @map("submitted_at")
+  typeAverageRaw   Decimal?         @map("type_average_raw") @db.Decimal(4, 2)
+  typeScore        Decimal?         @map("type_score") @db.Decimal(6, 2)
+  reviewee         Reviewee         @relation(fields: [revieweeId], references: [id], onDelete: Cascade)
+  evaluator        User             @relation("EvaluatorSubmissions", fields: [evaluatorUserId], references: [id])
+  lines            ScoreLine[]
+
+  @@unique([revieweeId, evaluatorUserId, evaluationType])
+  @@map("score_submissions")
+}
+
+model ScoreLine {
+  id                     String               @id @default(uuid())
+  submissionId           String               @map("submission_id")
+  criteriaSnapshotItemId String               @map("criteria_snapshot_item_id")
+  score                  Int
+  submission             ScoreSubmission      @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  criteriaSnapshotItem   CriteriaSnapshotItem @relation(fields: [criteriaSnapshotItemId], references: [id])
+
+  @@unique([submissionId, criteriaSnapshotItemId])
+  @@map("score_lines")
+}
+
+model AggregateResult {
+  id               String          @id @default(uuid())
+  revieweeId       String          @unique @map("reviewee_id")
+  evaluationUnitId String          @map("evaluation_unit_id")
+  totalScore       Decimal?        @map("total_score") @db.Decimal(6, 2)
+  grade            String?
+  rankOverall      Int?            @map("rank_overall")
+  rankOrg          Int?            @map("rank_org")
+  status           AggregateStatus @default(INCOMPLETE)
+  calculatedAt     DateTime?       @map("calculated_at")
+  reviewee         Reviewee        @relation(fields: [revieweeId], references: [id], onDelete: Cascade)
+  evaluationUnit   EvaluationUnit  @relation(fields: [evaluationUnitId], references: [id], onDelete: Cascade)
+
+  @@map("aggregate_results")
+}

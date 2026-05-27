@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: personnel-evaluation-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pe_user
+      POSTGRES_PASSWORD: pe_password
+      POSTGRES_DB: personnel_evaluation
+    ports:
+      - "5432:5432"
+    volumes:
+      - pe_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pe_user -d personnel_evaluation"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pe_pg_data:

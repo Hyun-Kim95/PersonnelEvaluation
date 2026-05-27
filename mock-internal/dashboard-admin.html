@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>관리자 대시보드 — 목업</title>
+  <link rel="stylesheet" href="assets/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">인사평정</div>
+      <nav>
+        <a href="dashboard-admin.html" class="active">대시보드</a>
+        <a href="#">조직</a>
+        <a href="#">사용자</a>
+        <a href="#">평정 연도</a>
+        <a href="#">평정 단위</a>
+        <a href="#">평가 항목</a>
+        <a href="results.html">결과</a>
+        <a href="#">제출 관리</a>
+      </nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <span><strong>2025</strong> 근무평정 · <span class="badge badge-ok">입력 기간</span></span>
+        <span>
+          <button type="button" class="btn btn-ghost" data-theme-toggle>다크모드</button>
+          <span style="margin-left:0.5rem;font-size:0.875rem">관리자</span>
+        </span>
+      </header>
+      <div class="content">
+        <p class="mock-label">SCR-A02 · 로딩/빈 상태는 카드 0으로 대체 가능</p>
+        <div class="grid-3" style="margin-bottom:1.5rem">
+          <div class="card"><div style="color:var(--color-muted);font-size:0.8rem">미제출</div><div style="font-size:1.75rem;font-weight:700">12</div></div>
+          <div class="card"><div style="color:var(--color-muted);font-size:0.8rem">평정 대상</div><div style="font-size:1.75rem;font-weight:700">30</div></div>
+          <div class="card"><div style="color:var(--color-muted);font-size:0.8rem">마감까지</div><div style="font-size:1.75rem;font-weight:700">D-3</div></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 1rem;font-size:1rem">최근 미제출 (샘플)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>피평정자</th><th>유형</th><th>평정자</th></tr></thead>
+              <tbody>
+                <tr><td>김영희</td><td>다면</td><td>이평가</td></tr>
+                <tr><td>박철수</td><td>2차</td><td>최부장</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

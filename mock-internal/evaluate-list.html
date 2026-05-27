@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>내 평가 대상 — 목업</title>
+  <link rel="stylesheet" href="assets/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">인사평정</div>
+      <nav>
+        <a href="evaluate-list.html" class="active">내 평가 대상</a>
+        <a href="index.html">목업 허브</a>
+      </nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <strong>내 평가 대상</strong>
+        <button type="button" class="btn btn-ghost" data-theme-toggle>다크모드</button>
+      </header>
+      <div class="content">
+        <p class="mock-label">SCR-D01 · period-open</p>
+        <div class="banner banner-info">평가 입력 기간: 2025-01-01 ~ 2025-01-31 (KST)</div>
+        <div style="display:flex;gap:0.5rem;margin-bottom:1rem">
+          <button class="btn btn-primary">1차</button>
+          <button class="btn btn-ghost">2차</button>
+          <button class="btn btn-ghost">다면</button>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>피평정자</th><th>부서</th><th>상태</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>홍길동</td><td>개발팀</td><td><span class="badge badge-warn">작성중</span></td><td><a href="evaluate-form.html">입력</a></td></tr>
+              <tr><td>김영희</td><td>개발팀</td><td><span class="badge badge-ok">제출완료</span></td><td><a href="evaluate-form.html">보기</a></td></tr>
+              <tr><td>이민수</td><td>QA팀</td><td><span class="badge badge-muted">미작성</span></td><td><a href="evaluate-form.html">입력</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.8rem;color:var(--color-muted)">빈 상태 예: 배정된 대상이 없습니다.</p>
+      </div>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

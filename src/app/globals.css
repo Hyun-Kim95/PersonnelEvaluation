@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #031635;
+  --color-primary-container: #1a2b4b;
+  --color-on-primary: #ffffff;
+  --color-surface: #f9f9ff;
+  --color-surface-container: #e6eeff;
+  --color-surface-container-low: #eff3ff;
+  --color-outline: #c5c6cf;
+  --color-secondary-container: #2170e4;
+  --font-sans: "Noto Sans KR", "Noto Sans", system-ui, sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  @apply bg-[var(--color-surface)] text-slate-900 antialiased;
+}
+
+.dark body {
+  @apply bg-slate-950 text-slate-100;
+}
